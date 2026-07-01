@@ -1,4 +1,4 @@
-# Alumni-Archive
+# Alumni Archive
 
 
 A web platform connecting university alumni with current students for mentorship, career guidance, and consultancy — especially for students planning to study or work abroad.
