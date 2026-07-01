@@ -1,0 +1,304 @@
+/* ===== Fonts ===== */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ===== Base ===== */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #0a2540;
+    --navy-dark: #071b30;
+    --gold: #fdb827;
+    --gold-dark: #e8a80f;
+    --text-light: #6c7a8f;
+    --bg-soft: #f4f7fb;
+}
+
+body {
+    font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg-soft);
+    color: #253247;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: var(--navy);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--gold-dark);
+}
+
+/* ===== Top navbar (Edukate-style: navy bar, gold CTA) ===== */
+.navbar {
+    background-color: var(--navy);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .brand {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.navbar .brand::before {
+    content: "🎓 ";
+}
+
+.navbar a {
+    color: #cfd9e8;
+    margin-left: 22px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 30px;
+}
+
+.navbar a:hover {
+    color: #fff;
+    background-color: rgba(255,255,255,0.08);
+}
+
+/* Make the last nav link (Logout / primary action) stand out like Edukate's "Join Us" button */
+.navbar a:last-child {
+    background-color: var(--gold);
+    color: var(--navy-dark);
+    font-weight: 700;
+}
+
+.navbar a:last-child:hover {
+    background-color: var(--gold-dark);
+    color: var(--navy-dark);
+}
+
+/* ===== Page header banner (Edukate-style hero strip under navbar) ===== */
+.page-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, #123a63 100%);
+    color: #fff;
+    padding: 50px 40px;
+    text-align: center;
+}
+
+.page-banner h2 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+    border: none;
+}
+
+.page-banner p {
+    color: #cfd9e8;
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+/* ===== Layout container ===== */
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 36px 44px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(10,37,64,0.08);
+}
+
+/* ===== Headings ===== */
+h2 {
+    color: var(--navy);
+    margin-top: 0;
+    font-weight: 800;
+}
+
+h3 {
+    color: var(--navy);
+    border-bottom: 3px solid var(--gold);
+    display: inline-block;
+    padding-bottom: 6px;
+    margin-top: 34px;
+    font-weight: 700;
+}
+
+/* ===== Forms ===== */
+form {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 5px;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid #e3e9f2;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background-color: var(--bg-soft);
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--gold);
+    background-color: #fff;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button, input[type="submit"] {
+    background-color: var(--gold);
+    color: var(--navy-dark);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 18px;
+    transition: all 0.2s ease;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: var(--navy);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+form[style*="display:inline"] button {
+    margin-top: 0;
+    padding: 7px 18px;
+    font-size: 0.85rem;
+}
+
+/* ===== Alert messages ===== */
+.alert-error {
+    background-color: #fdeaea;
+    color: #b42323;
+    border-left: 4px solid #b42323;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.alert-success {
+    background-color: #eaf7ee;
+    color: #1d7a3a;
+    border-left: 4px solid #1d7a3a;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+/* ===== Cards (alumni list, projects, bookings) ===== */
+.card {
+    border: 1px solid #eef1f6;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    background-color: #fff;
+    box-shadow: 0 4px 14px rgba(10,37,64,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(10,37,64,0.12);
+}
+
+.card strong {
+    font-size: 1.1rem;
+    color: var(--navy);
+}
+
+.card img {
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 3px solid var(--gold);
+}
+
+/* ===== Tables ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table th, table td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid #eef1f6;
+}
+
+table th {
+    background-color: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    letter-spacing: 0.4px;
+}
+
+table tr:hover td {
+    background-color: var(--bg-soft);
+}
+
+/* ===== Profile picture ===== */
+.profile-pic {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--gold);
+}
+
+/* ===== Lists of slots ===== */
+ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+ul li {
+    background-color: #fff;
+    border: 1px solid #eef1f6;
+    padding: 14px 20px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(10,37,64,0.04);
+}
